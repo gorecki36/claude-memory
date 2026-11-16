@@ -1,36 +1,24 @@
 ---
-name: Productivity tracker
-description: Per-session collaboration tracker with role filtering; logs prompts, turns, tool calls, tokens, and 15-min satisfaction ratings
-type: reference
-originSessionId: c4062990-49dc-480d-bdeb-5c6227dbe6b2
+name: reference-productivity-tracker
+description: "Tracker v2 (2026-11-15) logs whole turns per deliverable, correction markers (xx/rr from Vas, corrected/regression in my status line), weekly Monday digest, session-start tip; v1 numbers before Oct 2026 are undercounted 5-8x"
+metadata:
+  node_type: memory
+  type: reference
+  originSessionId: b0c18cb5-379d-4c95-92e5-dac02336bd80
+  modified: 2026-11-16T18:35:09.281Z
 ---
-Location: `~/.claude/productivity/` (git-versioned — `git log` to see history).
-- `tracker.py` — CLI
-- `events.jsonl` — append-only event log (committed to git)
-- `dashboard.html` — generated visualization (gitignored)
-- `.current_role` — active role tag (gitignored)
 
-Hooks (in `~/.claude/settings.json`):
-- `UserPromptSubmit` → `tracker.py log-prompt` (logs chars/words + cwd + role)
-- `Stop` → `tracker.py log-stop` (logs tool_calls + tokens + cwd + role; blocks Stop every 15 min to request a 1-5 rating)
+Productivity tracker lives at `~/.claude/productivity/` (tracker.py, turns.py, digest.py, events.jsonl, digests/). Hooks in settings.json: UserPromptSubmit runs `tracker.py log-prompt`, Stop runs `tracker.py log-stop`.
 
-CLI commands:
-- `tracker.py rate <1-5> [note]` — record satisfaction
-- `tracker.py tag <mma|moveo|embeddings|mbriyo|personal>` — set current work's role (overrides cwd detection). Use `tag clear` to revert to auto.
-- `tracker.py status` — today's totals
-- `tracker.py weekly` — 7-day rollup by day
-- `tracker.py viz` — regenerate `dashboard.html` (has role filter chips)
-- `tracker.py backfill [--reset]` — parse historical `~/.claude/projects/-Users-vasbakos/*.jsonl`
+**v2, set 2026-11-15.** Each Stop logs the whole turn (every assistant message since the last real prompt, deduped by message id, subagents included), tool calls and errors, and `deliverables` keys derived from files touched (`folder/subfolder/stem` with the 1-07 version suffix stripped) plus `versions_created`. Prompts carry `marker` and mentioned deliverables.
 
-Roles: `mma, moveo, embeddings, mbriyo, personal`. Auto-detected from cwd via path-prefix map (e.g. `/Documents/mma-global` → mma). Unknown paths default to "personal". Manual tag via `tracker.py tag` persists across sessions via `.current_role` file.
+**Corrections, three sources:**
+- `user`: Vas starts a prompt with `xx` (I got it wrong) or `rr` (I undid agreed work). Logged against the deliverable of the previous turn.
+- `self`: my closing status line says `corrected` or `regression` instead of `done`. I must use these honestly; the digest reports the gap between user and self counts.
+- `heuristic`: regex on correction language, proxy only, not shown individually.
 
-Metrics tracked:
-1. User messages per day (count)
-2. Chars per message (spell-it-out proxy) + turns per session (back-and-forth proxy)
-3. Claude tool calls per day
-4. Input + output tokens per day
-5. Satisfaction rating (1-5, every 15 min)
+**Reports:** `python3 ~/.claude/productivity/tracker.py digest --open` (weekly digest HTML, per deliverable: turns, tokens, cost, versions, corrections, regressions, errors; 8-week trend; rule-based coaching). launchd job `com.vas.productivity-digest` runs it Monday 07:00 and opens Chrome. `tracker.py tip <cwd>` prints the one-line session-start tip (wired into vault-session-start.sh). `tracker.py rebuild-turns` re-derives v2 turns from every transcript on disk.
 
-When the Stop hook prompts with "Productivity check-in: N min since last rating", ask the user for a 1-5 rating, then call `tracker.py rate <N> [note]`.
+**Known limits:** v1 turns (before 2026-10-08 and any session without a transcript) logged only the last assistant message, so output tokens are 5-8x too low; reports flag them as legacy. Role attribution from cwd defaults to personal when a session runs from ~/. Rating prompts disabled 2026-06-25; ratings now come from markers, not scores. Transcript retention raised to 365 days (`cleanupPeriodDays`) so rebuilds stay possible. COST_PER_MTOK rates are the v1 placeholders, labelled "at tracker rates".
 
-**Deployment status:** Local git repo initialized 2026-04-17. No remote yet — user may want to push to a private GitHub repo for off-machine backup.
+Related: [[feedback_output_contract]], [[feedback_never_invent_unflagged]], [[feedback_story_first]].
