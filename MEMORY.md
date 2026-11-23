@@ -44,7 +44,7 @@
 - [Quality standards (universal baseline)](feedback_quality_standards.md) — Source-first verification, read URLs before commenting, strip AI-writing patterns, self-review before showing. Floor not ceiling.
 - [Narrative grounding](feedback_narrative_grounding.md) — Don't let framing run ahead of evidence; lagging indicators aren't pattern interrupts; verify methodology before characterizing data sources
 - [Visual creation process](process_figma_visuals.md) — Presentation visuals via Figma MCP, not PPT/matplotlib. Full process in Obsidian: Processes/Visual Creation for Presentations.md
-- [Productivity tracker](reference_productivity_tracker.md) — ~/.claude/productivity/ logs prompts/turns/tools/tokens/ratings; hooks auto-log; prompts for 1-5 rating every 15 min
+- [Productivity tracker v2](reference_productivity_tracker.md) — Whole-turn logging per deliverable; Vas marks `xx` (wrong) / `rr` (regression), I mark `corrected`/`regression` in the status line; Monday 07:00 digest + session-start tip; pre-Oct-2026 token numbers undercounted 5-8x (fixed 2026-11-15)
 - [No chip/pill labels on slides](feedback_no_chip_pills.md) — Never use rounded-pill labels (border-radius 999px, pastel backgrounds, uppercase) on presentation slides; use gold vertical bar + bold text instead
 - [V2 CFO App](project_v2_cfo_app.md) — Full-stack CFO app for son's DTC brand; scaffolded, demoed, zipped for handoff at ~/Documents/v2/
 - [Split long headlines](feedback_headline_formatting.md) — Always break slide headlines into two rows at natural pause points; don't cram into one line
@@ -90,3 +90,4 @@
 - [White space needs a counter-search](feedback_white_space_needs_counter_search.md) — Never call a market cell open/thin/uncontested from absence on a few vendor pages; search for counter-examples first. Nadifor grid had to be corrected after Vas asked for the validation (2026-11-09).
 - [Frameworks: essentials only](feedback_framework_essentials_only.md) — A framework or starting point = about 9 confirmable essentials, each with current status and evidence; say what could not be assessed; no exhaustive self-proposed lists (BHI protocol, 2026-11-09).
 - [Claude Code profiles](reference_claude_profiles.md) — claude (personal) / claude-vc (API key) / claude-mma (MMA login via CLAUDE_CONFIG_DIR=~/.claude-mma, set 2026-11-15); hardened: own CLAUDE.md, reads blocked outside MMA folders, ms365-only MCP, mma-plugin installed; separate login/sessions/memory
+- [Health record tracker](project_health_record.md) — ~/Documents/personal/health/record/issues.json is source of truth; rebuild versioned Health Record HTML on every new result
