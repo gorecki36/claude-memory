@@ -92,3 +92,4 @@
 - [Claude Code profiles](reference_claude_profiles.md) — claude (personal) / claude-vc (API key) / claude-mma (MMA login via CLAUDE_CONFIG_DIR=~/.claude-mma, set 2026-11-15); hardened: own CLAUDE.md, reads blocked outside MMA folders, ms365-only MCP, mma-plugin installed; separate login/sessions/memory
 - [Health record tracker](project_health_record.md) — ~/Documents/personal/health/record/issues.json is source of truth; rebuild versioned Health Record HTML on every new result
 - [Derived decks match the source report](feedback_derived_deck_matches_source.md) — A deck cut from an existing report reuses its stylesheet and chart markup (re-headline its slides); CEO = one chart + one line per slide. NDS CEO deck 1-00 rejected 2026-11-23.
+- [No exact day dates in client summaries](feedback_no_overly_specific_dates.md) — Cards, intros and emails give months ("in March", "early April"), never "10 March"; flag exact-day Gantt labels (2026-11-23).
