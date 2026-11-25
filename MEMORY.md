@@ -93,3 +93,4 @@
 - [Health record tracker](project_health_record.md) — ~/Documents/personal/health/record/issues.json is source of truth; rebuild versioned Health Record HTML on every new result
 - [Derived decks match the source report](feedback_derived_deck_matches_source.md) — A deck cut from an existing report reuses its stylesheet and chart markup (re-headline its slides); CEO = one chart + one line per slide. NDS CEO deck 1-00 rejected 2026-11-23.
 - [No exact day dates in client summaries](feedback_no_overly_specific_dates.md) — Cards, intros and emails give months ("in March", "early April"), never "10 March"; flag exact-day Gantt labels (2026-11-23).
+- [No local file links in shared docs](feedback_no_local_file_links_in_shared_docs.md) — Never file:// or Mac paths in a brief, deck or email that goes to others; name the document or use a Drive link (BHI UX brief, 2026-11-24)
